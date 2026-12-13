@@ -28,9 +28,9 @@ object AppVersions {
 object Versions {
     const val androidX = "1.0.0"
     const val appCompat = "1.2.0"
-    const val activityX = "1.2.0"
+    const val activityX = "1.5.1"
     const val androidKTX = "1.3.2"
-    const val fragmentKtx = "1.3.0"
+    const val fragmentKtx = "1.5.1"
     const val recyclerView = "1.1.0"
     const val androidxRoom = "2.6.1"
     const val lifeCycle = "2.3.0"
@@ -42,11 +42,11 @@ object Versions {
     const val documentFile = "1.0.1"
     const val print = "1.0.0"
     const val swipeRefreshLayout = "1.1.0"
-    const val moshi = "1.15.0"
+    const val moshi = "1.15.2"
     const val okhttp = "4.9.1"
     const val okio = "3.4.0"
     const val kvs_schema = "5.1.0"
-    const val kotlin = "1.9.25"
+    const val kotlin = "2.0.21"
     const val kotlin_coroutines = "1.7.3"
     const val junit = "4.13.2"
     const val assertk = "0.23.1"
@@ -99,7 +99,6 @@ object Libs {
 
     //Kotlin
     const val kotlin_stdlib = "org.jetbrains.kotlin:kotlin-stdlib-jdk7:${Versions.kotlin}"
-    const val kotlin_android_extensions = "org.jetbrains.kotlin:kotlin-android-extensions:${Versions.kotlin}"
     const val kotlin_coroutines = "org.jetbrains.kotlinx:kotlinx-coroutines-core:${Versions.kotlin_coroutines}"
     const val kotlin_coroutines_android = "org.jetbrains.kotlinx:kotlinx-coroutines-android:${Versions.kotlin_coroutines}"
 
@@ -128,7 +127,7 @@ object Plugins {
 
 object Dagger {
     // 2.43+ is needed to read Kotlin 1.8 metadata; it pulls AndroidX that needs compileSdk 31
-    private const val hiltVersion = "2.47"
+    private const val hiltVersion = "2.55"
 
     const val hiltPlugin = "com.google.dagger:hilt-android-gradle-plugin:$hiltVersion"
     const val hilt = "com.google.dagger:hilt-android:$hiltVersion"
