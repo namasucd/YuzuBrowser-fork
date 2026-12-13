@@ -1,8 +1,8 @@
 package jp.hazuki.yuzubrowser.bookmark.netscape
 
+import assertk.assertFailure
 import assertk.assertThat
 import assertk.assertions.isEqualTo
-import assertk.assertions.isFailure
 import assertk.assertions.isInstanceOf
 import jp.hazuki.yuzubrowser.bookmark.item.BookmarkFolder
 import jp.hazuki.yuzubrowser.bookmark.item.BookmarkSite
@@ -64,7 +64,7 @@ class NetscapeBookmarkTest {
     @Test
     fun rejectsOtherDocType() {
         val html = "<!DOCTYPE html><html><body><dl></dl></body></html>"
-        assertThat { parse(html) }.isFailure().isInstanceOf(NetscapeBookmarkException::class)
+        assertFailure { parse(html) }.isInstanceOf(NetscapeBookmarkException::class)
     }
 
     @Test

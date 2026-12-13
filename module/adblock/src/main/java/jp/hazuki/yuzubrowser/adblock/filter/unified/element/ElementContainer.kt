@@ -18,7 +18,7 @@ package jp.hazuki.yuzubrowser.adblock.filter.unified.element
 
 import android.net.Uri
 import jp.hazuki.yuzubrowser.adblock.filter.unified.Tag
-import okhttp3.internal.publicsuffix.PublicSuffix
+import jp.hazuki.yuzubrowser.adblock.effectiveTldPlusOne
 import java.util.*
 
 class ElementContainer {
@@ -62,7 +62,7 @@ class ElementContainer {
 
     companion object {
         fun String.removeEffectiveTld(): String? {
-            val plusOne = PublicSuffix.get().getEffectiveTldPlusOne(this) ?: return null
+            val plusOne = effectiveTldPlusOne() ?: return null
 
             val index = plusOne.length - plusOne.indexOf('.')
 

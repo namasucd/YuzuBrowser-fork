@@ -21,7 +21,7 @@ import android.webkit.WebResourceRequest
 import androidx.core.util.PatternsCompat
 import jp.hazuki.yuzubrowser.adblock.core.ContentRequest
 import jp.hazuki.yuzubrowser.core.utility.utils.getMimeTypeFromExtension
-import okhttp3.internal.publicsuffix.PublicSuffix
+import okhttp3.HttpUrl
 import java.util.*
 
 const val BROADCAST_ACTION_UPDATE_AD_BLOCK_DATA = "jp.hazuki.yuzubrowser.adblock.broadcast.update.adblock"
@@ -37,9 +37,17 @@ fun WebResourceRequest.isThirdParty(pageUri: Uri): Boolean {
         return true
     }
 
-    val db = PublicSuffix.get()
+    return hostName.effectiveTldPlusOne() != pageHost.effectiveTldPlusOne()
+}
 
-    return db.getEffectiveTldPlusOne(hostName) != db.getEffectiveTldPlusOne(pageHost)
+/**
+ * Returns the effective top-level domain plus one (eTLD+1), or null if this is a public suffix
+ * or not a valid host. Uses the public suffix list bundled with OkHttp.
+ */
+fun String.effectiveTldPlusOne(): String? = try {
+    HttpUrl.Builder().scheme("http").host(this).build().topPrivateDomain()
+} catch (_: IllegalArgumentException) {
+    null
 }
 
 
