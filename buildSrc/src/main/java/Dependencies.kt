@@ -15,7 +15,7 @@
  */
 
 object Build {
-    const val compile_sdk_version = 34
+    const val compile_sdk_version = 36
     const val min_sdk_version = 23
     const val target_sdk_version = 30
 }
@@ -32,7 +32,7 @@ object Versions {
     const val androidKTX = "1.3.2"
     const val fragmentKtx = "1.5.1"
     const val recyclerView = "1.1.0"
-    const val androidxRoom = "2.6.1"
+    const val androidxRoom = "2.8.5"
     const val lifeCycle = "2.3.0"
     // Hilt 2.47 pulls lifecycle-viewmodel 2.5.1; viewmodel-ktx (from fragment-ktx) must match it
     const val lifeCycleViewModel = "2.5.1"
@@ -46,8 +46,8 @@ object Versions {
     const val okhttp = "4.9.1"
     const val okio = "3.4.0"
     const val kvs_schema = "5.1.0"
-    const val kotlin = "2.0.21"
-    const val ksp = "2.0.21-1.0.28"
+    const val kotlin = "2.3.21"
+    const val ksp = "2.3.15"
     const val kotlin_coroutines = "1.7.3"
     const val junit = "4.13.2"
     const val assertk = "0.23.1"
@@ -128,8 +128,8 @@ object Plugins {
 }
 
 object Dagger {
-    // 2.43+ is needed to read Kotlin 1.8 metadata; it pulls AndroidX that needs compileSdk 31
-    private const val hiltVersion = "2.55"
+    // 2.58 is the last release whose Gradle plugin works with AGP 8; it reads Kotlin metadata up to 2.3
+    private const val hiltVersion = "2.58"
 
     const val hiltPlugin = "com.google.dagger:hilt-android-gradle-plugin:$hiltVersion"
     const val hilt = "com.google.dagger:hilt-android:$hiltVersion"
