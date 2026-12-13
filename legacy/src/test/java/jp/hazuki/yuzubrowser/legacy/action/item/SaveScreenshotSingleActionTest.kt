@@ -16,33 +16,20 @@
 
 package jp.hazuki.yuzubrowser.legacy.action.item
 
-import android.os.Environment
 import assertk.assertThat
 import assertk.assertions.isEqualTo
 import com.squareup.moshi.JsonReader
 import jp.hazuki.yuzubrowser.legacy.pickValue
 import okio.buffer
 import okio.source
-import org.junit.Before
 import org.junit.Test
-import org.junit.runner.RunWith
-import org.powermock.api.mockito.PowerMockito
-import org.powermock.core.classloader.annotations.PrepareForTest
-import org.powermock.modules.junit4.PowerMockRunner
 import java.io.ByteArrayInputStream
-import java.io.File
 
-@RunWith(PowerMockRunner::class)
-@PrepareForTest(Environment::class)
 class SaveScreenshotSingleActionTest {
-    @Before
-    fun setUp() {
-        PowerMockito.mockStatic(Environment::class.java)
-    }
 
     @Test
     fun testDecode() {
-        PowerMockito.`when`(Environment.getExternalStorageDirectory()).thenReturn(File(""))
+        // "1" (save folder) is no longer used, but old settings may still contain it
         val fiftyJson = """{"0":2,"1":"file"}"""
 
 
@@ -50,7 +37,6 @@ class SaveScreenshotSingleActionTest {
         val action = SaveScreenshotSingleAction(0, reader)
 
         assertThat(action.pickValue<Int>("mSsType")).isEqualTo(2)
-        assertThat(action.folder.path).isEqualTo("file")
         assertThat(reader.peek()).isEqualTo(JsonReader.Token.END_DOCUMENT)
     }
 }
