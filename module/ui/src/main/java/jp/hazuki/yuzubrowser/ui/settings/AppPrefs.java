@@ -87,7 +87,6 @@ public class AppPrefs {
     public static final BooleanContainer save_formdata = new BooleanContainer("save_formdata", true);
     //TODO: Restore this when Google fixes the bug where the WebView is blank after calling onPause followed by onResume.
     //public static final BooleanContainer pause_web_tab_change = new BooleanContainer("pause_web_tab_change", true);
-    public static final BooleanContainer web_app_cache = new BooleanContainer("web_app_cache", true);
     public static final BooleanContainer web_geolocation = new BooleanContainer("web_geolocation", true);
     public static final StringContainer layout_algorithm = new StringContainer("layout_algorithm", "NORMAL");
     public static final BooleanContainer save_history = new BooleanContainer("save_history", true);

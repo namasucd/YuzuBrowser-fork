@@ -59,7 +59,6 @@ import jp.hazuki.yuzubrowser.browser.manager.UserActionManager
 import jp.hazuki.yuzubrowser.browser.tab.TabManagerFactory
 import jp.hazuki.yuzubrowser.browser.view.Toolbar
 import jp.hazuki.yuzubrowser.core.eventbus.LocalEventBus
-import jp.hazuki.yuzubrowser.core.utility.extensions.appCacheFilePath
 import jp.hazuki.yuzubrowser.core.utility.extensions.getRealUserAgent
 import jp.hazuki.yuzubrowser.core.utility.extensions.getResColor
 import jp.hazuki.yuzubrowser.core.utility.log.ErrorReport
@@ -1556,8 +1555,6 @@ class BrowserActivity : BrowserBaseActivity(), BrowserController, FinishAlertDia
                 settings.databaseEnabled = noPrivate && AppPrefs.web_db.get()
                 settings.domStorageEnabled = noPrivate && AppPrefs.web_dom_db.get()
                 settings.geolocationEnabled = noPrivate && AppPrefs.web_geolocation.get()
-                settings.appCacheEnabled = noPrivate && AppPrefs.web_app_cache.get()
-                settings.setAppCachePath(appCacheFilePath)
             }
 
             toolbar.notifyChangeWebState()

@@ -32,7 +32,6 @@ import android.widget.FrameLayout
 import androidx.collection.ArrayMap
 import androidx.collection.SimpleArrayMap
 import jp.hazuki.yuzubrowser.core.utility.common.listener.OnTouchEventListener
-import jp.hazuki.yuzubrowser.core.utility.extensions.appCacheFilePath
 import jp.hazuki.yuzubrowser.webview.listener.OnScrollChangedListener
 import jp.hazuki.yuzubrowser.webview.listener.OnScrollableChangeListener
 import jp.hazuki.yuzubrowser.webview.page.WebViewPage
@@ -523,9 +522,6 @@ internal abstract class AbstractCacheWebView(context: Context) : FrameLayout(con
             toSetting.saveFormData = fromSetting.saveFormData
         }
 
-        //Unknown get
-        toSetting.appCacheEnabled = fromSetting.appCacheEnabled
-        toSetting.setAppCachePath(context.appCacheFilePath)
         toSetting.geolocationEnabled = fromSetting.geolocationEnabled
     }
 

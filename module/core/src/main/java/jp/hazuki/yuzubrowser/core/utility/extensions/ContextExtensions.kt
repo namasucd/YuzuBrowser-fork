@@ -32,7 +32,6 @@ import androidx.annotation.ColorRes
 import androidx.annotation.DimenRes
 import androidx.core.content.ContextCompat
 import jp.hazuki.yuzubrowser.core.USER_AGENT_PC
-import java.io.File
 
 @ColorInt
 fun Context.getResColor(@ColorRes id: Int): Int {
@@ -135,8 +134,3 @@ fun Context.getDisplayHeight(): Int {
     return point.y
 }
 
-val Context.appCacheFile: File
-    get() = getDir("appcache", Context.MODE_PRIVATE)
-
-val Context.appCacheFilePath: String
-    get() = appCacheFile.absolutePath

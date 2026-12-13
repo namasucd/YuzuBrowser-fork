@@ -34,7 +34,6 @@ class PrivacyFragment : YuzuPreferenceFragment() {
         val webDB = findPreference<Preference>("web_db")!!
         val webDom = findPreference<Preference>("web_dom_db")!!
         val geo = findPreference<Preference>("web_geolocation")!!
-        val appCache = findPreference<Preference>("web_app_cache")!!
 
         val enableSettings = !privateMode.isChecked
 
@@ -42,7 +41,6 @@ class PrivacyFragment : YuzuPreferenceFragment() {
         webDB.isEnabled = enableSettings
         webDom.isEnabled = enableSettings
         geo.isEnabled = enableSettings
-        appCache.isEnabled = enableSettings
 
         if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.O) {
             preferenceScreen.removePreference(formData)
@@ -62,7 +60,6 @@ class PrivacyFragment : YuzuPreferenceFragment() {
             webDB.isEnabled = newSettings
             webDom.isEnabled = newSettings
             geo.isEnabled = newSettings
-            appCache.isEnabled = newSettings
             true
         }
 

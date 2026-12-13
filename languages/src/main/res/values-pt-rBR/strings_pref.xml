@@ -138,7 +138,6 @@
     <string name="pref_btn_custom">Botão da barra personalizada</string>
     <string name="pref_custom_bar">Barra personalizada</string>
     <string name="pref_save_formdata">Salvar dados de formulários da web</string>
-    <string name="pref_web_app_cache">Ativar cache do app</string>
     <string name="pref_web_geolocation">Ativar geolocalização</string>
     <string name="pref_privacy_settings">Configurações de privacidade</string>
     <string name="pref_clear_browser_data">Limpar dados</string>

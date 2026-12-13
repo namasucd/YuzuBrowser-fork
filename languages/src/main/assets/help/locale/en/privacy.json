@@ -12,7 +12,5 @@
   "dom_info": "Enable HTML5 DOM storage API<br>Some pages can not be displayed normally unless enabled",
   "geolocation": "Enable geolocation",
   "geolocation_info": "Enable HTML5 location information API",
-  "app_cache": "Enable application cache",
-  "app_cache_info": "Enable HTML5 application cache API",
   "security_settings": "Security settings"
 }

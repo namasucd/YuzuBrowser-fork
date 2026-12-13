@@ -138,7 +138,6 @@
     <string name="pref_btn_custom">常用栏按钮</string>
     <string name="pref_custom_bar">常用栏</string>
     <string name="pref_save_formdata">保存网页表单数据</string>
-    <string name="pref_web_app_cache">启用应用程序缓存</string>
     <string name="pref_web_geolocation">启用地理位置信息</string>
     <string name="pref_privacy_settings">隐私设置</string>
     <string name="pref_clear_browser_data">清除数据</string>

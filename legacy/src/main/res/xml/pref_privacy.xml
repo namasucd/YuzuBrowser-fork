@@ -66,10 +66,6 @@
         android:key="web_geolocation"
         android:title="@string/pref_web_geolocation"
         app:iconSpaceReserved="false" />
-    <SwitchPreference
-        android:key="web_app_cache"
-        android:title="@string/pref_web_app_cache"
-        app:iconSpaceReserved="false" />
 
     <SwitchPreference
         android:key="safe_browsing"

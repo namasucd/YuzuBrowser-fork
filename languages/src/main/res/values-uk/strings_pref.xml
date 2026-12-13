@@ -141,7 +141,6 @@
     <string name="pref_btn_custom">Кнопка користувацької панелі</string>
     <string name="pref_custom_bar">Користувацька панель</string>
     <string name="pref_save_formdata">Зберігати дані веб-форм</string>
-    <string name="pref_web_app_cache">Увімкнути кеш додатків</string>
     <string name="pref_web_geolocation">Увімкнути геолокацію</string>
     <string name="pref_privacy_settings">Налаштування конфіденційності</string>
     <string name="pref_clear_browser_data">Очистити дані</string>

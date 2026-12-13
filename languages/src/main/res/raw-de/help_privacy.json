@@ -12,7 +12,5 @@
   "dom_info": "HTML5-DOM-Speicher-API aktivieren / deaktivieren<br>Einige Seiten können nicht normal angezeigt werden, wenn diese API nicht aktiviert sind.",
   "geolocation": "Ortungsfunktion aktivieren",
   "geolocation_info": "HTML5-Gelocation Information-API aktivieren / deaktivieren",
-  "app_cache": "Anwendungscache aktivieren",
-  "app_cache_info": "HTML5-Application cache-API aktivieren / deaktivieren",
   "security_settings": "Sicherheitseinstellungen"
 }

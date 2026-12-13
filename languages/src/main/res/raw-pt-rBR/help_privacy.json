@@ -12,7 +12,5 @@
   "dom_info": "Ativa / desativa API de armazenamento HTML5 DOM<br>Algumas páginas podem não ser mostradas normalmente a menos que ativado",
   "geolocation": "Ativar geolocalização",
   "geolocation_info": "Ativa / desativa API de informações de localização HTML5",
-  "app_cache": "Ativar cache do app",
-  "app_cache_info": "Ativa / desativa API de cache do app HTML5",
   "security_settings": "Configurações de segurança"
 }

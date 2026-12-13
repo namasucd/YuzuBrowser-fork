@@ -276,7 +276,6 @@ class WebClient(
         setting.databaseEnabled = noPrivate && AppPrefs.web_db.get()
         setting.domStorageEnabled = noPrivate && AppPrefs.web_dom_db.get()
         setting.geolocationEnabled = noPrivate && AppPrefs.web_geolocation.get()
-        setting.appCacheEnabled = noPrivate && AppPrefs.web_app_cache.get()
         setting.webTheme = AppPrefs.webTheme.get()
 
         if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.O) {
@@ -285,8 +284,6 @@ class WebClient(
             @Suppress("DEPRECATION")
             setting.saveFormData = noPrivate && AppPrefs.save_formdata.get()
         }
-
-        setting.setAppCachePath(activity.appCacheFilePath)
 
         var webViewTheme: CustomWebView.WebViewTheme? = null
         val theme = ThemeData.getInstance()

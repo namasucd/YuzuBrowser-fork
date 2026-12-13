@@ -12,7 +12,5 @@
   "dom_info": "HTML DOM tároló engedélyezése/tiltása&lt;x/1>Néhány oldal nem fog működni nélküle",
   "geolocation": "Helymeghatározás engedélyezése",
   "geolocation_info": "Helymeghatározás HTML API engedélyezése / tiltása",
-  "app_cache": "Alkalmazás gyorsítótár engedélyezése",
-  "app_cache_info": "HTML5 API gyorsítótár engedélyezése / tiltása",
   "security_settings": "Biztonsági beállítások"
 }
