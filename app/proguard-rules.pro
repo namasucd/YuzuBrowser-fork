@@ -68,3 +68,8 @@
 
 # OkHttp platform used only on JVM and when Conscrypt dependency is available.
 -dontwarn okhttp3.internal.platform.ConscryptPlatform
+
+# OkHttp optional TLS providers (from OkHttp's okhttp3.pro). AGP 8 R8 fails on missing classes instead of warning.
+-dontwarn org.bouncycastle.jsse.**
+-dontwarn org.conscrypt.*
+-dontwarn org.openjsse.**

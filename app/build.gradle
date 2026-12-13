@@ -23,8 +23,8 @@ def gitHash = 'git rev-parse --short HEAD'.execute([], project.rootDir).text.tri
 def buildTime = new Date().format("yyyy-MM-dd'T'HH:mm:ssXXX")
 
 android {
+    namespace 'jp.hazuki.yuzubrowser'
     compileSdkVersion Build.compile_sdk_version
-    buildToolsVersion Build.build_tools_version
     defaultConfig {
         applicationId "jp.hazuki.yuzubrowser"
         minSdkVersion Build.min_sdk_version
@@ -53,7 +53,7 @@ android {
             minifyEnabled true
             shrinkResources true
             proguardFiles getDefaultProguardFile('proguard-android.txt'), 'proguard-rules.pro'
-            lintOptions {
+            lint {
                 disable 'MissingTranslation', 'GoogleAppIndexingWarning', 'ClickableViewAccessibility'
             }
         }
@@ -84,6 +84,7 @@ android {
     }
 
     buildFeatures {
+        buildConfig true
         dataBinding true
     }
 }

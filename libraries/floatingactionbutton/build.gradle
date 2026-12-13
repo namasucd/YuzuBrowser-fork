@@ -1,8 +1,8 @@
 apply plugin: 'com.android.library'
 
 android {
+    namespace 'com.github.clans.fab'
     compileSdkVersion Integer.parseInt(project.android_compile_sdk_version)
-    buildToolsVersion project.android_build_tools_version
 
     defaultConfig {
         minSdkVersion Integer.parseInt(project.android_min_sdk_version)

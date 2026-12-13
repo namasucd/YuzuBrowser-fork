@@ -26,11 +26,8 @@ import jp.hazuki.yuzubrowser.webview.utility.trimForHttpHeader
 
 class YuzuWebSettings(private val origin: WebSettings) {
 
+    // WebView dropped AppCache (Chromium 85) and API 33 removed these setters, so they only keep the value
     var appCacheEnabled = false
-        set(flag) {
-            origin.setAppCacheEnabled(flag)
-            field = flag
-        }
     var geolocationEnabled = false
         set(flag) {
             origin.setGeolocationEnabled(flag)
@@ -321,14 +318,13 @@ class YuzuWebSettings(private val origin: WebSettings) {
         origin.setGeolocationDatabasePath(databasePath)
     }
 
+    @Suppress("UNUSED_PARAMETER")
     fun setAppCachePath(appCachePath: String) {
-        origin.setAppCachePath(appCachePath)
     }
 
-    @Suppress("DEPRECATION")
     @Deprecated("")
+    @Suppress("UNUSED_PARAMETER")
     fun setAppCacheMaxSize(appCacheMaxSize: Long) {
-        origin.setAppCacheMaxSize(appCacheMaxSize)
     }
 
     fun setNeedInitialFocus(flag: Boolean) {

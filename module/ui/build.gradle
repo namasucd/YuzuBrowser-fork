@@ -19,8 +19,8 @@ apply plugin: 'kotlin-android'
 apply plugin: 'kotlin-kapt'
 
 android {
+    namespace 'jp.hazuki.yuzubrowser.ui'
     compileSdkVersion Build.compile_sdk_version
-    buildToolsVersion Build.build_tools_version
 
     defaultConfig {
         minSdkVersion Build.min_sdk_version

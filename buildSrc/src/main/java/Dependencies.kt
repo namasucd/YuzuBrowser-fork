@@ -15,8 +15,7 @@
  */
 
 object Build {
-    const val compile_sdk_version = 31
-    const val build_tools_version = "30.0.3"
+    const val compile_sdk_version = 34
     const val min_sdk_version = 23
     const val target_sdk_version = 30
 }
@@ -33,7 +32,7 @@ object Versions {
     const val androidKTX = "1.3.2"
     const val fragmentKtx = "1.3.0"
     const val recyclerView = "1.1.0"
-    const val androidxRoom = "2.4.3"
+    const val androidxRoom = "2.6.1"
     const val lifeCycle = "2.3.0"
     // Hilt 2.47 pulls lifecycle-viewmodel 2.5.1; viewmodel-ktx (from fragment-ktx) must match it
     const val lifeCycleViewModel = "2.5.1"
@@ -47,7 +46,7 @@ object Versions {
     const val okhttp = "4.9.1"
     const val okio = "3.4.0"
     const val kvs_schema = "5.1.0"
-    const val kotlin = "1.8.22"
+    const val kotlin = "1.9.25"
     const val kotlin_coroutines = "1.7.3"
     const val junit = "4.13.2"
     const val assertk = "0.23.1"
@@ -56,7 +55,7 @@ object Versions {
     const val runner = "1.1.2"
     const val header_decor = "0.2.8"
     const val materialprogressbar = "1.6.1"
-    const val mockito = "3.8.0"
+    const val mockito = "4.11.0"
     const val jsoup = "1.13.1"
     const val re2j = "1.5"
     const val webkit = "1.4.0"
