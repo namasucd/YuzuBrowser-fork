@@ -54,7 +54,6 @@ object Versions {
     const val espresso = "3.7.0"
     const val testCore = "1.7.0"
     const val runner = "1.3.0"
-    const val header_decor = "0.2.8"
     const val materialprogressbar = "1.6.1"
     const val mockito = "5.25.0"
     const val jsoup = "1.24.1"
@@ -116,7 +115,6 @@ object Libs {
 
     //Other
     const val okhttp = "com.squareup.okhttp3:okhttp:${Versions.okhttp}"
-    const val header_decor = "ca.barrenechea.header-decor:header-decor:${Versions.header_decor}"
     const val materialProgressBar = "me.zhanghai.android.materialprogressbar:library:${Versions.materialprogressbar}"
     const val jsoup = "org.jsoup:jsoup:${Versions.jsoup}"
     const val re2j = "com.google.re2j:re2j:${Versions.re2j}"

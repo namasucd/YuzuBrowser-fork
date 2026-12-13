@@ -83,6 +83,5 @@ dependencies {
     implementation Dagger.hilt
     ksp Dagger.hiltCompiler
 
-    implementation Libs.header_decor
     implementation 'com.github.turing-tech:MaterialScrollBar:13.3.4'
 }
