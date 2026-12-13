@@ -15,7 +15,7 @@
  */
 
 object Build {
-    const val compile_sdk_version = 30
+    const val compile_sdk_version = 31
     const val build_tools_version = "30.0.3"
     const val min_sdk_version = 23
     const val target_sdk_version = 30
@@ -33,20 +33,22 @@ object Versions {
     const val androidKTX = "1.3.2"
     const val fragmentKtx = "1.3.0"
     const val recyclerView = "1.1.0"
-    const val androidxRoom = "2.2.6"
+    const val androidxRoom = "2.4.3"
     const val lifeCycle = "2.3.0"
+    // Hilt 2.47 pulls lifecycle-viewmodel 2.5.1; viewmodel-ktx (from fragment-ktx) must match it
+    const val lifeCycleViewModel = "2.5.1"
     const val material = "1.3.0"
     const val support_fix_lib = "1.1.1"
     const val support_constraint_lib = "2.0.4"
     const val documentFile = "1.0.1"
     const val print = "1.0.0"
     const val swipeRefreshLayout = "1.1.0"
-    const val moshi = "1.11.0"
+    const val moshi = "1.15.0"
     const val okhttp = "4.9.1"
-    const val okio = "2.10.0"
+    const val okio = "3.4.0"
     const val kvs_schema = "5.1.0"
-    const val kotlin = "1.4.31"
-    const val kotlin_coroutines = "1.4.2"
+    const val kotlin = "1.8.22"
+    const val kotlin_coroutines = "1.7.3"
     const val junit = "4.13.2"
     const val assertk = "0.23.1"
     const val espresso = "3.3.0"
@@ -76,6 +78,7 @@ object AndroidX {
     const val documentFile = "androidx.documentfile:documentfile:${Versions.documentFile}"
     const val swipeRefreshLayout = "androidx.swiperefreshlayout:swiperefreshlayout:${Versions.swipeRefreshLayout}"
     const val lifecycle = "androidx.lifecycle:lifecycle-common-java8:${Versions.lifeCycle}"
+    const val lifecycleViewModelKtx = "androidx.lifecycle:lifecycle-viewmodel-ktx:${Versions.lifeCycleViewModel}"
     const val print = "androidx.print:print:${Versions.print}"
     const val webkit = "androidx.webkit:webkit:${Versions.webkit}"
 }
@@ -120,12 +123,13 @@ object Libs {
     const val re2j = "com.google.re2j:re2j:${Versions.re2j}"
 }
 
-object Dependencies {
+object Plugins {
     const val kotlin_plugin = "org.jetbrains.kotlin:kotlin-gradle-plugin:${Versions.kotlin}"
 }
 
 object Dagger {
-    private const val hiltVersion = "2.33-beta"
+    // 2.43+ is needed to read Kotlin 1.8 metadata; it pulls AndroidX that needs compileSdk 31
+    private const val hiltVersion = "2.47"
 
     const val hiltPlugin = "com.google.dagger:hilt-android-gradle-plugin:$hiltVersion"
     const val hilt = "com.google.dagger:hilt-android:$hiltVersion"

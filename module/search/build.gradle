@@ -51,10 +51,6 @@ android {
     buildFeatures {
         dataBinding true
     }
-
-    kotlinOptions {
-        freeCompilerArgs = ["-XXLanguage:+InlineClasses"]
-    }
 }
 
 repositories {

@@ -107,6 +107,7 @@ dependencies {
     implementation AndroidX.room
     implementation AndroidX.documentFile
     implementation AndroidX.design
+    implementation AndroidX.lifecycleViewModelKtx
     implementation project(':libraries:asyncpermissions')
     implementation project(':browser')
     implementation project(':module:ui')
