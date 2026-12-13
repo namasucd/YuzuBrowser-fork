@@ -27,9 +27,16 @@ class OverflowMenuAdapter : RecyclerView.Adapter<OverflowMenuAdapter.OverflowMen
     val list: MutableList<OverflowMenuModel> = mutableListOf()
     override fun getItemCount() = list.size
 
+    fun setMenuModels(overflowMenuModels: List<OverflowMenuModel>) {
+        list.run {
+            clear()
+            addAll(overflowMenuModels)
+        }
+        notifyDataSetChanged()
+    }
+
     override fun onBindViewHolder(holder: OverflowMenuHolder, position: Int) {
-        holder.binding.model = list[position]
-        holder.binding.executePendingBindings()
+        holder.bind(list[position])
     }
 
     override fun onCreateViewHolder(parent: ViewGroup, viewType: Int): OverflowMenuHolder {
@@ -38,12 +45,22 @@ class OverflowMenuAdapter : RecyclerView.Adapter<OverflowMenuAdapter.OverflowMen
     }
 
 
-    class OverflowMenuHolder(var binding: BookmarkOverlowMenuItemBinding) : RecyclerView.ViewHolder(binding.root) {
+    class OverflowMenuHolder(val binding: BookmarkOverlowMenuItemBinding) : RecyclerView.ViewHolder(binding.root) {
+        private var model: OverflowMenuModel? = null
 
         init {
             binding.root.setOnClickListener {
-                binding.model?.itemClick()
+                model?.let {
+                    it.itemClick()
+                    binding.checkBox3.isChecked = it.enable
+                }
             }
+        }
+
+        fun bind(model: OverflowMenuModel) {
+            this.model = model
+            binding.titleTextView.text = model.title
+            binding.checkBox3.isChecked = model.enable
         }
     }
 }

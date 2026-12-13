@@ -293,13 +293,13 @@ class UserScriptListFragment : Fragment(), OnUserJsItemClickListener, DeleteDial
         ) : ArrayRecyclerAdapter.ArrayViewHolder<UserScript>(binding.root, adapter) {
 
             init {
-                binding.lifecycleOwner = lifecycleOwner
+                binding.infoButton.setOnClickListener { onClick() }
             }
 
             override fun setUp(item: UserScript) {
                 super.setUp(item)
-                binding.script = item
-                binding.viewHolder = this
+                binding.textView.text = item.name
+                binding.checkBox.isChecked = item.isEnabled
             }
 
             fun onClick() {

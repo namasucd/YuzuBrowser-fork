@@ -17,8 +17,6 @@
 apply plugin: 'com.android.library'
 apply plugin: 'kotlin-android'
 apply plugin: 'com.google.devtools.ksp'
-// Data Binding still runs through kapt until it is replaced by View Binding
-apply plugin: 'kotlin-kapt'
 apply plugin: 'kotlin-parcelize'
 apply plugin: 'dagger.hilt.android.plugin'
 
@@ -61,7 +59,6 @@ android {
     }
 
     buildFeatures {
-        dataBinding true
         viewBinding true
     }
 }

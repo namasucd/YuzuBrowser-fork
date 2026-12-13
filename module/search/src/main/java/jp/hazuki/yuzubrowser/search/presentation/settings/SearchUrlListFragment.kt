@@ -61,9 +61,12 @@ class SearchUrlListFragment : Fragment(), SearchSettingDialog.OnUrlEditedListene
         }
 
         val binding = binding
-        binding.lifecycleOwner = this
-        binding.adapter = SearchUrlAdapter(faviconManager, this)
-        binding.model = viewModel
+        val adapter = SearchUrlAdapter(faviconManager, this)
+        binding.recyclerView.adapter = adapter
+        viewModel.list.observe(viewLifecycleOwner) {
+            if (it != null) adapter.setSearchUrls(it)
+        }
+        binding.fab.setOnClickListener { viewModel.onFabClick() }
 
         binding.recyclerView.layoutManager = LinearLayoutManager(activity)
         val touchHelper = ItemTouchHelper(viewModel.touchHelperCallback)

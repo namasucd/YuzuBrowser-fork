@@ -22,14 +22,14 @@ import android.os.Build
 import android.os.Bundle
 import android.speech.RecognizerIntent
 import android.view.*
+import android.view.inputmethod.EditorInfo
+import android.widget.AdapterView
 import androidx.activity.viewModels
-import androidx.databinding.DataBindingUtil
-import androidx.databinding.Observable
+import androidx.core.widget.doOnTextChanged
 import androidx.recyclerview.widget.LinearLayoutManager
 import dagger.hilt.android.AndroidEntryPoint
 import jp.hazuki.yuzubrowser.core.utility.extensions.clipboardText
 import jp.hazuki.yuzubrowser.favicon.FaviconManager
-import jp.hazuki.yuzubrowser.search.R
 import jp.hazuki.yuzubrowser.search.databinding.SearchActivityBinding
 import jp.hazuki.yuzubrowser.search.databinding.SearchSeachBarBinding
 import jp.hazuki.yuzubrowser.search.presentation.widget.SearchButton
@@ -52,15 +52,14 @@ class SearchActivity : ThemeActivity(), SearchButton.Callback, SearchSuggestAdap
     private lateinit var barBinding: SearchSeachBarBinding
 
     private var appData: Bundle? = null
+    private var saveProviderSwitching = false
     private var openNewTab: Int = 0
 
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
-        binding = DataBindingUtil.setContentView(this, R.layout.search_activity)
+        binding = SearchActivityBinding.inflate(layoutInflater)
+        setContentView(binding.root)
         barBinding = SearchSeachBarBinding.inflate(layoutInflater, binding.rootLayout, false)
-
-        binding.lifecycleOwner = this
-        barBinding.lifecycleOwner = this
 
         val intent = intent ?: throw IllegalStateException("Intent is null")
 
@@ -80,15 +79,30 @@ class SearchActivity : ThemeActivity(), SearchButton.Callback, SearchSuggestAdap
         } else {
             binding.topBox.addView(barBinding.root)
         }
-        barBinding.callback = this
+        barBinding.searchButton.setActionCallback(this)
+        barBinding.editText.setOnEditorActionListener { _, actionId, _ ->
+            if (actionId == EditorInfo.IME_ACTION_GO) {
+                autoSearch()
+                true
+            } else {
+                false
+            }
+        }
 
         viewModel.also {
-            binding.model = it
-            barBinding.viewModel = it
-
             barBinding.searchUrlSpinner.adapter = SearchUrlSpinnerAdapter(
                 this, it.suggestProviders.urls, faviconManager)
-            it.providerSelection.set(it.suggestProviders.getSelectedIndex())
+            it.providerSelection = it.suggestProviders.getSelectedIndex()
+            barBinding.searchUrlSpinner.setSelection(it.providerSelection)
+        }
+        barBinding.searchUrlSpinner.onItemSelectedListener = object : AdapterView.OnItemSelectedListener {
+            override fun onItemSelected(parent: AdapterView<*>?, view: View?, position: Int, id: Long) {
+                if (viewModel.providerSelection == position) return
+                viewModel.providerSelection = position
+                if (saveProviderSwitching) saveProviderSelection()
+            }
+
+            override fun onNothingSelected(parent: AdapterView<*>?) = Unit
         }
 
         if (!AppPrefs.searchUrlShowIcon.get()) {
@@ -184,7 +198,15 @@ class SearchActivity : ThemeActivity(), SearchButton.Callback, SearchSuggestAdap
         recyclerView.setOnOutSideClickListener { finish() }
         recyclerView.setOnClickListener { finish() }
 
-        binding.adapter = SearchSuggestAdapter().also { it.listener = this }
+        val suggestAdapter = SearchSuggestAdapter().also { it.listener = this }
+        recyclerView.adapter = suggestAdapter
+        viewModel.suggestModels.observe(this) { suggestModels ->
+            if (suggestModels == null) return@observe
+            suggestAdapter.setSuggestions(suggestModels)
+            if (bottomBoxMode && suggestAdapter.itemCount > 0) {
+                recyclerView.scrollToPosition(0)
+            }
+        }
 
         val initQuery = intent.getStringExtra(EXTRA_QUERY)
         if (initQuery != null) {
@@ -199,17 +221,18 @@ class SearchActivity : ThemeActivity(), SearchButton.Callback, SearchSuggestAdap
         if (intent.getBooleanExtra(EXTRA_SELECT_INITIAL_QUERY, true)) {
             editText.selectAll()
         }
+
+        editText.doOnTextChanged { text, _, _, _ -> viewModel.setQuery(text.toString()) }
     }
 
     override fun onStart() {
         super.onStart()
-        if (AppPrefs.searchUrlShowIcon.get() && AppPrefs.searchUrlSaveSwitching.get())
-            viewModel.providerSelection.addOnPropertyChangedCallback(callback)
+        saveProviderSwitching = AppPrefs.searchUrlShowIcon.get() && AppPrefs.searchUrlSaveSwitching.get()
     }
 
     override fun onPause() {
         super.onPause()
-        viewModel.providerSelection.removeOnPropertyChangedCallback(callback)
+        saveProviderSwitching = false
     }
 
     override fun forceOpenUrl() {
@@ -296,12 +319,10 @@ class SearchActivity : ThemeActivity(), SearchButton.Callback, SearchSuggestAdap
         return super.onTouchEvent(event)
     }
 
-    private val callback = object : Observable.OnPropertyChangedCallback() {
-        override fun onPropertyChanged(sender: Observable?, propertyId: Int) {
-            AppPrefs.search_url.set(viewModel.suggestProviders[viewModel.providerSelection.get()].url)
-            AppPrefs.commit(this@SearchActivity, AppPrefs.search_url)
-            viewModel.saveProvider()
-        }
+    private fun saveProviderSelection() {
+        AppPrefs.search_url.set(viewModel.suggestProviders[viewModel.providerSelection].url)
+        AppPrefs.commit(this, AppPrefs.search_url)
+        viewModel.saveProvider()
     }
 
     companion object {

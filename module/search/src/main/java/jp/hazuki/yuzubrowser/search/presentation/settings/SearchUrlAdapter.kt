@@ -19,6 +19,7 @@ package jp.hazuki.yuzubrowser.search.presentation.settings
 import android.view.LayoutInflater
 import android.view.View
 import android.view.ViewGroup
+import androidx.recyclerview.widget.DiffUtil
 import androidx.recyclerview.widget.RecyclerView
 import jp.hazuki.yuzubrowser.favicon.FaviconManager
 import jp.hazuki.yuzubrowser.search.databinding.SearchUrlListEditItemBinding
@@ -32,6 +33,15 @@ class SearchUrlAdapter(
 
     override fun getItemCount() = list.size
 
+    fun setSearchUrls(searchUrls: List<SearchUrl>) {
+        val diff = DiffUtil.calculateDiff(SearchUrlDiffCallback(list, searchUrls), true)
+        list.run {
+            clear()
+            addAll(searchUrls)
+        }
+        diff.dispatchUpdatesTo(this)
+    }
+
     override fun onCreateViewHolder(parent: ViewGroup, viewType: Int): ViewHolder {
         val inflater = LayoutInflater.from(parent.context)
         return ViewHolder(SearchUrlListEditItemBinding.inflate(inflater, parent, false))
@@ -40,7 +50,8 @@ class SearchUrlAdapter(
     override fun onBindViewHolder(holder: ViewHolder, position: Int) {
         val item = list[position]
         val binding = holder.binding
-        binding.model = item
+        binding.titleTextView.text = item.title
+        binding.urlTextView.text = item.url
 
         val favicon = faviconManager[item.url]
         if (favicon != null) {

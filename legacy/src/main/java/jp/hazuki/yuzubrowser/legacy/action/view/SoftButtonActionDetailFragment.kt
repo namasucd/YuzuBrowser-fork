@@ -62,8 +62,7 @@ class SoftButtonActionDetailFragment : Fragment() {
             it.onClick.observe(viewLifecycleOwner, this::onClick)
         }
 
-        binding.let {
-            it.lifecycleOwner = viewLifecycleOwner
+        binding.root.let {
             it.layoutManager = LinearLayoutManager(requireContext())
             it.adapter = SoftButtonDetailAdapter(viewLifecycleOwner, viewModel)
         }
@@ -86,7 +85,7 @@ class SoftButtonActionDetailFragment : Fragment() {
         } else if (manager is SoftButtonActionManager) {
             viewModel.action.value = manager.btn_url_center
         }
-        binding.adapter?.notifyDataSetChanged()
+        binding.root.adapter?.notifyDataSetChanged()
 
         parentFragmentManager.setFragmentResult(RESTART, Bundle())
     }

@@ -37,10 +37,10 @@ class SoftButtonDetailAdapter(
 
     override fun onBindViewHolder(holder: ItemModel, position: Int) {
         holder.binding.let {
-            it.lifecycleOwner = lifecycleOwner
-            it.type = position
-            it.typeName = holder.binding.root.context.resolveTypeName(position)
-            it.viewModel = viewModel
+            it.textView.text = it.root.context.resolveTypeName(position)
+            it.view.setOnClickListener { viewModel.onClick(position) }
+            it.imageView.setImageDrawable(viewModel.getIcon(position))
+            it.textView1a.text = viewModel.getName(position)
         }
     }
 

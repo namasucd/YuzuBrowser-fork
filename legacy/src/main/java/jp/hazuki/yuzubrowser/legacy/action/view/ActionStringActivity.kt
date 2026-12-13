@@ -31,6 +31,7 @@ import jp.hazuki.yuzubrowser.legacy.databinding.ScrollEditTextModel
 import jp.hazuki.yuzubrowser.legacy.databinding.ScrollEdittextBinding
 import jp.hazuki.yuzubrowser.legacy.utils.util.JsonConvertable
 import jp.hazuki.yuzubrowser.ui.app.ThemeActivity
+import jp.hazuki.yuzubrowser.ui.extensions.bindText
 
 class ActionStringActivity : ThemeActivity() {
     private var mTarget: Int = 0
@@ -44,8 +45,7 @@ class ActionStringActivity : ThemeActivity() {
         super.onCreate(savedInstanceState)
         binding = ScrollEdittextBinding.inflate(layoutInflater)
         setContentView(binding.root)
-        binding.lifecycleOwner = this
-        binding.model = viewModel
+        binding.editText.bindText(this, viewModel.text)
 
         val intent = intent ?: throw NullPointerException("Intent is null")
 

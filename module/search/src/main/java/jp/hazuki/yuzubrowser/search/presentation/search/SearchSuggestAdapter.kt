@@ -17,12 +17,9 @@
 package jp.hazuki.yuzubrowser.search.presentation.search
 
 import android.view.LayoutInflater
-import android.view.View
 import android.view.ViewGroup
-import androidx.databinding.DataBindingUtil
-import androidx.databinding.ViewDataBinding
 import androidx.recyclerview.widget.RecyclerView
-import jp.hazuki.yuzubrowser.search.R
+import androidx.viewbinding.ViewBinding
 import jp.hazuki.yuzubrowser.search.databinding.SearchActivitySuggestHistoryBinding
 import jp.hazuki.yuzubrowser.search.databinding.SearchActivtySuggestSuggestBinding
 import jp.hazuki.yuzubrowser.search.model.SearchSuggestModel
@@ -34,6 +31,14 @@ class SearchSuggestAdapter : RecyclerView.Adapter<SearchSuggestAdapter.SuggestHo
 
     override fun getItemCount() = list.size
 
+    fun setSuggestions(suggestModels: List<SearchSuggestModel>) {
+        list.run {
+            clear()
+            addAll(suggestModels)
+        }
+        notifyDataSetChanged()
+    }
+
     override fun getItemViewType(position: Int): Int {
         return when (list[position]) {
             is SearchSuggestModel.SuggestModel -> TYPE_SUGGEST
@@ -41,13 +46,19 @@ class SearchSuggestAdapter : RecyclerView.Adapter<SearchSuggestAdapter.SuggestHo
         }
     }
 
-    override fun onCreateViewHolder(parent: ViewGroup, viewType: Int) =
-        SuggestHolder(LayoutInflater.from(parent.context).inflate(getLayoutId(viewType), parent, false))
+    override fun onCreateViewHolder(parent: ViewGroup, viewType: Int): SuggestHolder {
+        val inflater = LayoutInflater.from(parent.context)
+        return SuggestHolder(when (viewType) {
+            TYPE_SUGGEST -> SearchActivtySuggestSuggestBinding.inflate(inflater, parent, false)
+            TYPE_HISTORY -> SearchActivitySuggestHistoryBinding.inflate(inflater, parent, false)
+            else -> throw IllegalArgumentException("Unknown viewType $viewType")
+        })
+    }
 
     override fun onBindViewHolder(holder: SuggestHolder, position: Int) {
         when (val item = list[position]) {
             is SearchSuggestModel.SuggestModel -> {
-                (holder.binding as SearchActivtySuggestSuggestBinding).model = item
+                (holder.binding as SearchActivtySuggestSuggestBinding).textView.text = item.suggest
                 holder.binding.textView.setOnClickListener {
                     listener?.onSelectedQuery(item.suggest)
                 }
@@ -64,7 +75,8 @@ class SearchSuggestAdapter : RecyclerView.Adapter<SearchSuggestAdapter.SuggestHo
                 }
             }
             is SearchSuggestModel.HistoryModel -> {
-                (holder.binding as SearchActivitySuggestHistoryBinding).model = item
+                (holder.binding as SearchActivitySuggestHistoryBinding).titleTextView.text = item.title
+                holder.binding.urlTextView.text = item.url
                 holder.binding.background.setOnClickListener {
                     listener?.onSelectedQuery(item.url)
                 }
@@ -75,17 +87,7 @@ class SearchSuggestAdapter : RecyclerView.Adapter<SearchSuggestAdapter.SuggestHo
         }
     }
 
-    private fun getLayoutId(type: Int): Int {
-        return when (type) {
-            TYPE_SUGGEST -> R.layout.search_activty_suggest_suggest
-            TYPE_HISTORY -> R.layout.search_activity_suggest_history
-            else -> throw IllegalArgumentException("Unknown viewType $type")
-        }
-    }
-
-    inner class SuggestHolder(v: View) : RecyclerView.ViewHolder(v) {
-        val binding: ViewDataBinding = DataBindingUtil.bind(v)!!
-    }
+    inner class SuggestHolder(val binding: ViewBinding) : RecyclerView.ViewHolder(binding.root)
 
     companion object {
         private const val TYPE_SUGGEST = 0

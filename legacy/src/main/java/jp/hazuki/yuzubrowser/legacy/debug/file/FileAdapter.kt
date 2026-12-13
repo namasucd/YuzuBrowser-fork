@@ -35,10 +35,11 @@ class FileAdapter(
     }
 
     override fun onBindViewHolder(holder: Holder, position: Int) {
+        val item = files[position]
         holder.binding.let {
-            it.lifecycleOwner = lifecycleOwner
-            it.listener = listener
-            it.item = files[position]
+            it.textView.text = item.name
+            it.root.setOnClickListener { listener.onFileClick(item) }
+            it.root.setOnLongClickListener { listener.onFileLongPress(item) }
         }
     }
 

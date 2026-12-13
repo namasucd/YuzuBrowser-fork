@@ -24,6 +24,7 @@ import jp.hazuki.yuzubrowser.legacy.R
 import jp.hazuki.yuzubrowser.legacy.databinding.FragmentDebugFileEditBinding
 import jp.hazuki.yuzubrowser.legacy.debug.file.FileEditViewModel
 import jp.hazuki.yuzubrowser.ui.extensions.applyIconColor
+import jp.hazuki.yuzubrowser.ui.extensions.bindText
 import java.io.File
 
 class FileEditFragment : Fragment() {
@@ -49,8 +50,7 @@ class FileEditFragment : Fragment() {
     }
 
     override fun onViewCreated(view: View, savedInstanceState: Bundle?) {
-        binding.lifecycleOwner = viewLifecycleOwner
-        binding.model = viewModel
+        binding.editTextTextMultiLine.bindText(viewLifecycleOwner, viewModel.text)
     }
 
     override fun onCreateOptionsMenu(menu: Menu, inflater: MenuInflater) {

@@ -29,6 +29,7 @@ import jp.hazuki.yuzubrowser.adblock.databinding.FragmentAdBlockImportBinding
 import jp.hazuki.yuzubrowser.adblock.filter.fastmatch.AdBlockDecoder
 import jp.hazuki.yuzubrowser.adblock.repository.original.AdBlock
 import jp.hazuki.yuzubrowser.core.utility.utils.ui
+import jp.hazuki.yuzubrowser.ui.extensions.bindText
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.withContext
 import java.io.ByteArrayInputStream
@@ -64,8 +65,7 @@ class AdBlockImportFragment : Fragment() {
         val fragmentManager = parentFragmentManager
         val uri = arguments?.getParcelable<Uri>(ARG_URI) ?: throw IllegalArgumentException()
 
-        binding.lifecycleOwner = viewLifecycleOwner
-        binding.viewModel = viewModel
+        bindViewModel()
         viewModel.event.observe(viewLifecycleOwner, this::onButtonClick)
 
         var input: ByteArray? = null
@@ -100,6 +100,23 @@ class AdBlockImportFragment : Fragment() {
                 fragmentManager.popBackStack()
             }
         }
+    }
+
+    private fun bindViewModel() {
+        val binding = binding
+        binding.okButton.setOnClickListener { viewModel.onOkClick() }
+        binding.cancelButton.setOnClickListener { viewModel.onCancelClick() }
+        viewModel.isButtonEnable.observe(viewLifecycleOwner) {
+            binding.okButton.isEnabled = it
+            binding.cancelButton.isEnabled = it
+        }
+        viewModel.isExclude.observe(viewLifecycleOwner) {
+            if (binding.excludeCheckBox.isChecked != it) binding.excludeCheckBox.isChecked = it
+        }
+        binding.excludeCheckBox.setOnCheckedChangeListener { _, isChecked ->
+            if (viewModel.isExclude.value != isChecked) viewModel.isExclude *= isChecked
+        }
+        binding.editText.bindText(viewLifecycleOwner, viewModel.text)
     }
 
     private fun onButtonClick(event: Int) {

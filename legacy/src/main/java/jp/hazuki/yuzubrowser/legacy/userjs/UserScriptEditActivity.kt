@@ -26,6 +26,7 @@ import jp.hazuki.yuzubrowser.legacy.R
 import jp.hazuki.yuzubrowser.legacy.databinding.ScrollEditTextModel
 import jp.hazuki.yuzubrowser.legacy.databinding.ScrollEdittextBinding
 import jp.hazuki.yuzubrowser.ui.app.ThemeActivity
+import jp.hazuki.yuzubrowser.ui.extensions.bindText
 
 class UserScriptEditActivity : ThemeActivity() {
 
@@ -39,8 +40,7 @@ class UserScriptEditActivity : ThemeActivity() {
         super.onCreate(savedInstanceState)
         binding = ScrollEdittextBinding.inflate(layoutInflater)
         setContentView(binding.root)
-        binding.lifecycleOwner = this
-        binding.model = viewModel
+        binding.editText.bindText(this, viewModel.text)
 
         val intent = intent ?: throw NullPointerException("intent is null")
         val id = intent.getLongExtra(EXTRA_USERSCRIPT, -1)

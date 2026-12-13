@@ -17,8 +17,6 @@
 apply plugin: 'com.android.application'
 apply plugin: 'kotlin-android'
 apply plugin: 'com.google.devtools.ksp'
-// Data Binding still runs through kapt until it is replaced by View Binding
-apply plugin: 'kotlin-kapt'
 apply plugin: 'dagger.hilt.android.plugin'
 
 def gitHash = 'git rev-parse --short HEAD'.execute([], project.rootDir).text.trim()
@@ -87,7 +85,6 @@ android {
 
     buildFeatures {
         buildConfig true
-        dataBinding true
     }
 }
 

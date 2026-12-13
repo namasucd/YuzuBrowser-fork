@@ -99,8 +99,8 @@ class DownloadListAdapter(
     override fun onBindViewHolder(holder: InfoHolder, position: Int) {
         val item = items[position]
 
-        holder.binding.formatter = timeFormatter
-        holder.binding.info = item
+        holder.binding.filenameTextView.text = item.name
+        holder.binding.timeTextView.text = timeFormatter.format(item.startTime)
         holder.binding.foreground.background =
             if (isMultiSelectMode && isSelected(position)) foregroundOverlay else null
 
@@ -271,11 +271,7 @@ class DownloadListAdapter(
     class InfoHolder(
         val lifecycleOwner: LifecycleOwner,
         val binding: FragmentDownloadListItemBinding,
-    ) : RecyclerView.ViewHolder(binding.root) {
-        init {
-            binding.lifecycleOwner = lifecycleOwner
-        }
-    }
+    ) : RecyclerView.ViewHolder(binding.root)
 
     override fun getHeaderId(position: Int): Long {
         calendar.timeInMillis = items[position].startTime

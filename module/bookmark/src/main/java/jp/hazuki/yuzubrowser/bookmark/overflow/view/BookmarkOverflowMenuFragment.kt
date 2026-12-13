@@ -51,11 +51,12 @@ class BookmarkOverflowMenuFragment : Fragment() {
         val arguments = arguments ?: throw IllegalArgumentException()
 
 
-        binding.lifecycleOwner = this
-
         binding.recyclerView.layoutManager = LinearLayoutManager(activity)
-        binding.adapter = OverflowMenuAdapter()
-        binding.viewModel = mainViewModel
+        val adapter = OverflowMenuAdapter()
+        binding.recyclerView.adapter = adapter
+        mainViewModel.menuModels.observe(viewLifecycleOwner) {
+            if (it != null) adapter.setMenuModels(it)
+        }
 
         val type = arguments.getInt(TYPE)
         val builder = MenuBuilder(activity)
