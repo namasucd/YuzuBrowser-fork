@@ -16,6 +16,8 @@
 
 apply plugin: 'com.android.library'
 apply plugin: 'kotlin-android'
+apply plugin: 'com.google.devtools.ksp'
+// Data Binding still runs through kapt until it is replaced by View Binding
 apply plugin: 'kotlin-kapt'
 apply plugin: 'dagger.hilt.android.plugin'
 
@@ -76,7 +78,7 @@ dependencies {
 
     implementation Libs.okio
     implementation Libs.moshi
-    kapt Libs.moshiCodeGen
+    ksp Libs.moshiCodeGen
 
     implementation project(':module:ui')
     implementation project(':module:core')
@@ -90,7 +92,7 @@ dependencies {
     implementation Libs.kotlin_coroutines_android
 
     implementation Dagger.hilt
-    kapt Dagger.hiltCompiler
+    ksp Dagger.hiltCompiler
 
     implementation Libs.header_decor
     implementation 'com.github.turing-tech:MaterialScrollBar:13.3.4'

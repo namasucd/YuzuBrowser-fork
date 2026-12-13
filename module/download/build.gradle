@@ -17,6 +17,8 @@
 apply plugin: 'com.android.library'
 apply plugin: 'kotlin-android'
 apply plugin: 'kotlin-parcelize'
+apply plugin: 'com.google.devtools.ksp'
+// Data Binding still runs through kapt until it is replaced by View Binding
 apply plugin: 'kotlin-kapt'
 apply plugin: 'dagger.hilt.android.plugin'
 
@@ -82,9 +84,9 @@ dependencies {
     implementation Libs.header_decor
 
     implementation Dagger.hilt
-    kapt Dagger.hiltCompiler
+    ksp Dagger.hiltCompiler
 
     implementation AndroidX.room
     implementation AndroidX.roomKtx
-    kapt AndroidX.roomCompiler
+    ksp AndroidX.roomCompiler
 }

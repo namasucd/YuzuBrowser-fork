@@ -47,6 +47,7 @@ object Versions {
     const val okio = "3.4.0"
     const val kvs_schema = "5.1.0"
     const val kotlin = "2.0.21"
+    const val ksp = "2.0.21-1.0.28"
     const val kotlin_coroutines = "1.7.3"
     const val junit = "4.13.2"
     const val assertk = "0.23.1"
@@ -123,6 +124,7 @@ object Libs {
 
 object Plugins {
     const val kotlin_plugin = "org.jetbrains.kotlin:kotlin-gradle-plugin:${Versions.kotlin}"
+    const val ksp_plugin = "com.google.devtools.ksp:symbol-processing-gradle-plugin:${Versions.ksp}"
 }
 
 object Dagger {

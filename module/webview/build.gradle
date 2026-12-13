@@ -16,7 +16,7 @@
 
 apply plugin: 'com.android.library'
 apply plugin: 'kotlin-android'
-apply plugin: 'kotlin-kapt'
+apply plugin: 'com.google.devtools.ksp'
 
 android {
     namespace 'jp.hazuki.yuzubrowser.webview'
@@ -66,6 +66,6 @@ dependencies {
     implementation project(':module:ui')
 
     implementation Libs.moshi
-    kapt Libs.moshiCodeGen
-    kaptTest Libs.moshiCodeGen
+    ksp Libs.moshiCodeGen
+    kspTest Libs.moshiCodeGen
 }

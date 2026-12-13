@@ -16,6 +16,8 @@
 
 apply plugin: 'com.android.application'
 apply plugin: 'kotlin-android'
+apply plugin: 'com.google.devtools.ksp'
+// Data Binding still runs through kapt until it is replaced by View Binding
 apply plugin: 'kotlin-kapt'
 apply plugin: 'dagger.hilt.android.plugin'
 
@@ -100,7 +102,7 @@ dependencies {
     androidTestImplementation Libs.espressoCore
 
     implementation Libs.moshi
-    kapt Libs.moshiCodeGen
+    ksp Libs.moshiCodeGen
     implementation Libs.okhttp
 
     implementation AndroidX.appcompat
@@ -126,5 +128,5 @@ dependencies {
     implementation Libs.kotlin_stdlib
 
     implementation Dagger.hilt
-    kapt Dagger.hiltCompiler
+    ksp Dagger.hiltCompiler
 }
