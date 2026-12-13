@@ -16,6 +16,7 @@
 
 package jp.hazuki.yuzubrowser.download
 
+import android.app.Activity
 import android.content.Context
 import android.content.Intent
 import android.net.Uri
@@ -26,6 +27,7 @@ import jp.hazuki.yuzubrowser.download.core.data.DownloadFile
 import jp.hazuki.yuzubrowser.download.core.data.MetaData
 import jp.hazuki.yuzubrowser.download.core.utils.guessDownloadFileName
 import jp.hazuki.yuzubrowser.download.service.DownloadService
+import jp.hazuki.yuzubrowser.ui.utils.requestNotificationPermissionOnce
 import kotlinx.coroutines.Deferred
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.async
@@ -33,6 +35,7 @@ import java.io.File
 import java.io.IOException
 
 fun Context.download(root: Uri, file: DownloadFile, meta: MetaData?) {
+    (this as? Activity)?.requestNotificationPermissionOnce()
     if (file.url.length > INTENT_LIMIT) {
         ui {
             val tmp = File(cacheDir, DOWNLOAD_TMP_FILENAME)

@@ -17,6 +17,7 @@
 package jp.hazuki.yuzubrowser.webview
 
 import android.annotation.SuppressLint
+import android.content.res.Resources
 import android.os.Build
 import android.webkit.WebSettings
 import androidx.annotation.RequiresApi
@@ -24,7 +25,11 @@ import androidx.webkit.WebSettingsCompat
 import androidx.webkit.WebViewFeature
 import jp.hazuki.yuzubrowser.webview.utility.trimForHttpHeader
 
-class YuzuWebSettings(private val origin: WebSettings) {
+/**
+ * @param contentTheme the theme of the WebView's own context. Since targetSdk 33 WebView
+ * ignores setForceDark and takes prefers-color-scheme from this theme's isLightTheme.
+ */
+class YuzuWebSettings(private val origin: WebSettings, private val contentTheme: Resources.Theme) {
 
     var geolocationEnabled = false
         set(flag) {
@@ -322,6 +327,20 @@ class YuzuWebSettings(private val origin: WebSettings) {
 
     @SuppressLint("RequiresFeature")
     private fun setWebTheme() {
+        if (WebViewFeature.isFeatureSupported(WebViewFeature.ALGORITHMIC_DARKENING)) {
+            // targetSdk 33 and later. There is no way to darken a page while it still sees
+            // prefers-color-scheme: light, so WEB_THEME_FORCE_DARK works like
+            // WEB_THEME_PREFER_WEB_OVER_FORCE_DARK.
+            contentTheme.applyStyle(
+                if (webTheme == WEB_THEME_LIGHT) R.style.WebContentLight else R.style.WebContentDark,
+                true
+            )
+            WebSettingsCompat.setAlgorithmicDarkeningAllowed(
+                origin,
+                webTheme == WEB_THEME_PREFER_WEB_OVER_FORCE_DARK || webTheme == WEB_THEME_FORCE_DARK
+            )
+            return
+        }
         if (WebViewFeature.isFeatureSupported(WebViewFeature.FORCE_DARK) &&
             WebViewFeature.isFeatureSupported(WebViewFeature.FORCE_DARK_STRATEGY)) {
 

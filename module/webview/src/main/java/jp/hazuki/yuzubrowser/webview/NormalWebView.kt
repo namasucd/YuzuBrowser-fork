@@ -19,6 +19,7 @@ package jp.hazuki.yuzubrowser.webview
 import android.annotation.SuppressLint
 import android.content.Context
 import android.util.AttributeSet
+import android.view.ContextThemeWrapper
 import android.view.MotionEvent
 import android.view.View
 import android.view.ViewConfiguration
@@ -30,11 +31,13 @@ import jp.hazuki.yuzubrowser.webview.listener.OnScrollChangedListener
 import jp.hazuki.yuzubrowser.webview.listener.OnScrollableChangeListener
 import kotlin.math.abs
 
+// Each WebView gets its own theme: since targetSdk 33 WebView takes prefers-color-scheme
+// from the theme's isLightTheme, and YuzuWebSettings switches it with the Web theme setting.
 internal class NormalWebView @JvmOverloads constructor(
     context: Context,
     attrs: AttributeSet? = null,
     defStyle: Int = android.R.attr.webViewStyle, id: Long = -1
-) : JvmWebViewBridge(context, attrs, defStyle), WebViewCallback.OnWebViewListener {
+) : JvmWebViewBridge(ContextThemeWrapper(context, R.style.WebContentLight), attrs, defStyle), WebViewCallback.OnWebViewListener {
 
     private var titleBar: View? = null
     private var nestedOffsetY = 0
@@ -50,7 +53,7 @@ internal class NormalWebView @JvmOverloads constructor(
     override var swipeEnable = false
     private val webViewCallback = WebViewCallback(this)
     private var customWebViewClient: CustomWebViewClient? = null
-    override val webSettings = YuzuWebSettings(settings)
+    override val webSettings = YuzuWebSettings(settings, this.context.theme)
     override var theme: CustomWebView.WebViewTheme? = null
         private set
 

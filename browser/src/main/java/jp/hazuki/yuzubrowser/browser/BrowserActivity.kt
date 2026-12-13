@@ -1442,6 +1442,7 @@ class BrowserActivity : BrowserBaseActivity(), BrowserController, FinishAlertDia
     }
 
     override fun onSaveWebViewToFile(root: DocumentFile, file: DownloadFile, webViewNo: Int) {
+        requestNotificationPermissionOnce()
         tabManagerIn[webViewNo].mWebView.saveArchive(downloadsDao, root, file)
     }
 

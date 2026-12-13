@@ -1,0 +1,8 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Overlays for the theme of each WebView's own context (see NormalWebView).
+     Since targetSdk 33 WebView takes prefers-color-scheme from the theme's isLightTheme,
+     which exists from API 29 (values-v29). Below that these are empty. -->
+<resources>
+    <style name="WebContentLight" />
+    <style name="WebContentDark" />
+</resources>

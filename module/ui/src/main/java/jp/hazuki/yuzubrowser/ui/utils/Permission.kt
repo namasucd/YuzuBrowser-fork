@@ -88,6 +88,19 @@ fun Context.checkLocationPermission(): Boolean {
             checkSelfPermission(Manifest.permission.ACCESS_COARSE_LOCATION) == PackageManager.PERMISSION_GRANTED
 }
 
+/**
+ * Since Android 13 (targetSdk 33) notifications need the POST_NOTIFICATIONS runtime permission.
+ * Our only notifications are download progress and completion, so ask when the first download
+ * starts, and only once: a download goes on whether or not the user allows it.
+ */
+fun Activity.requestNotificationPermissionOnce() {
+    if (Build.VERSION.SDK_INT < Build.VERSION_CODES.TIRAMISU) return
+    if (checkSelfPermission(Manifest.permission.POST_NOTIFICATIONS) == PackageManager.PERMISSION_GRANTED) return
+    if (pref.getBoolean(NOTIFICATION_ASKED, false)) return
+    pref.edit().putBoolean(NOTIFICATION_ASKED, true).apply()
+    requestPermissions(arrayOf(Manifest.permission.POST_NOTIFICATIONS), REQUEST_CODE_NOTIFICATION)
+}
+
 fun Context.openRequestPermissionSettings(text: CharSequence) {
     startActivity(Intent(Settings.ACTION_APPLICATION_DETAILS_SETTINGS)
             .apply { data = Uri.fromParts("package", packageName, null) })
@@ -130,6 +143,8 @@ class PermissionDialog : DialogFragment() {
 }
 
 private const val NO_NEED = "no_need"
+private const val NOTIFICATION_ASKED = "notification_asked"
+private const val REQUEST_CODE_NOTIFICATION = 0x4e4f
 
 private fun Context.setNoNeed(noNeed: Boolean) {
     if (checkNeed() == noNeed)

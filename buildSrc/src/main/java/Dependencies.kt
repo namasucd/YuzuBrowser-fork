@@ -17,7 +17,7 @@
 object Build {
     const val compile_sdk_version = 37
     const val min_sdk_version = 24
-    const val target_sdk_version = 32
+    const val target_sdk_version = 33
 }
 
 object AppVersions {
