@@ -73,3 +73,7 @@
 -dontwarn org.bouncycastle.jsse.**
 -dontwarn org.conscrypt.*
 -dontwarn org.openjsse.**
+
+# AGP 9 no longer accepts proguard-android.txt, which carried -dontoptimize.
+# Keep R8 optimizations off as before until the release build is checked with them on.
+-dontoptimize

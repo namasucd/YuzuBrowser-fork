@@ -46,7 +46,7 @@ object Versions {
     const val okhttp = "4.9.1"
     const val okio = "3.4.0"
     const val kvs_schema = "5.1.0"
-    const val kotlin = "2.3.21"
+    const val kotlin = "2.4.21"
     const val ksp = "2.3.15"
     const val kotlin_coroutines = "1.7.3"
     const val junit = "4.13.2"
@@ -128,8 +128,8 @@ object Plugins {
 }
 
 object Dagger {
-    // 2.58 is the last release whose Gradle plugin works with AGP 8; it reads Kotlin metadata up to 2.3
-    private const val hiltVersion = "2.58"
+    // 2.59 and later need AGP 9. 2.61 reads Kotlin metadata up to 2.4
+    private const val hiltVersion = "2.61"
 
     const val hiltPlugin = "com.google.dagger:hilt-android-gradle-plugin:$hiltVersion"
     const val hilt = "com.google.dagger:hilt-android:$hiltVersion"
