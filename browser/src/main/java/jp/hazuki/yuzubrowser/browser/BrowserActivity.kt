@@ -1727,12 +1727,18 @@ class BrowserActivity : BrowserBaseActivity(), BrowserController, FinishAlertDia
     }
 
     override suspend fun requestLocationPermission(): Boolean {
+        // Since Android 12 (targetSdk 31) FINE must be requested together with COARSE,
+        // and the user may grant only COARSE (approximate location).
         return handleLocationPermissionResult(
-            asyncPermissions.request(Manifest.permission.ACCESS_FINE_LOCATION)
+            asyncPermissions.request(
+                Manifest.permission.ACCESS_FINE_LOCATION,
+                Manifest.permission.ACCESS_COARSE_LOCATION
+            )
         )
     }
 
     private suspend fun handleLocationPermissionResult(result: PermissionResult): Boolean {
+        if (checkLocationPermission()) return true
         return when (result) {
             is PermissionResult.Granted -> true
             is PermissionResult.ShouldShowRationale -> {
