@@ -42,9 +42,7 @@ class SaveScreenshotSingleAction : SingleAction, Parcelable {
                         if (reader.peek() != JsonReader.Token.NUMBER) return
                         mSsType = reader.nextInt()
                     }
-                    FIELD_NAME_SAVE_FOLDER -> {
-                        if (reader.peek() != JsonReader.Token.STRING) return
-                    }
+                    // The save folder is no longer used; skip the value old settings may still contain
                     else -> reader.skipValue()
                 }
             }
@@ -76,7 +74,6 @@ class SaveScreenshotSingleAction : SingleAction, Parcelable {
 
     companion object {
         private const val FIELD_NAME_SS_TYPE = "0"
-        private const val FIELD_NAME_SAVE_FOLDER = "1"
         const val SS_TYPE_ALL = 0
         const val SS_TYPE_PART = 1
 
